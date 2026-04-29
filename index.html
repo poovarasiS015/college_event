@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>CampusConnect | Purple Black Theme</title>
+  <!-- Bootstrap 5 + Icons + Fonts -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0A0A0F;
+      color: #F0F0FF;
+      min-height: 100vh;
+    }
+    :root {
+      --bg-deep: #0A0A0F;
+      --bg-dark: #0F0F1A;
+      --surface: #16162A;
+      --card: #1C1C35;
+      --border: #2D2D5A;
+      --primary: #9F7AEA;
+      --primary-light: #B794F4;
+      --primary-dark: #805AD5;
+      --secondary: #D53F8C;
+      --success: #48BB78;
+      --warning: #ED8936;
+      --danger: #F56565;
+      --info: #4299E1;
+      --text-primary: #F0F0FF;
+      --text-secondary: #C0C0E0;
+      --text-muted: #8A8AB8;
+    }
+    
+    /* Login Page - Full Screen */
+    .login-container {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #0A0A0F 0%, #1A1A2E 100%);
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 2000;
+    }
+    .login-card {
+      background: rgba(22, 22, 42, 0.98);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(159, 122, 234, 0.4);
+      border-radius: 48px;
+      padding: 2.5rem;
+      width: 100%;
+      max-width: 500px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    }
+    .role-selector {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      background: #0F0F1A;
+      border-radius: 60px;
+      padding: 0.5rem;
+    }
+    .role-btn {
+      flex: 1;
+      padding: 0.8rem;
+      border-radius: 50px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-align: center;
+      background: transparent;
+      color: var(--text-secondary);
+    }
+    .role-btn.active {
+      background: linear-gradient(135deg, #9F7AEA, #805AD5);
+      color: white;
+      box-shadow: 0 4px 15px rgba(159, 122, 234, 0.4);
+    }
+    .login-input {
+      background: #0F0F1A;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 0.9rem 1.2rem;
+      color: var(--text-primary);
+      width: 100%;
+      margin-bottom: 1rem;
+    }
+    .login-input::placeholder {
+      color: var(--text-muted);
+    }
+    .login-input:focus {
+      outline: none;
+      border-color: #9F7AEA;
+      box-shadow: 0 0 0 3px rgba(159, 122, 234, 0.25);
+    }
+    .btn-login {
+      background: linear-gradient(135deg, #9F7AEA, #805AD5);
+      border: none;
+      border-radius: 50px;
+      padding: 0.9rem;
+      font-weight: 700;
+      font-size: 1rem;
+      width: 100%;
+      margin-top: 0.5rem;
+      transition: all 0.2s;
+      color: white;
+    }
+    .btn-login:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(159, 122, 234, 0.4);
+    }
+    .switch-auth {
+      text-align: center;
+      margin-top: 1.5rem;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+    .switch-auth span {
+      color: #9F7AEA;
+      font-weight: 600;
+    }
+    
+    /* Main App */
+    .main-app {
+      display: none;
+    }
+    
+    /* Navbar */
+    .navbar {
+      background: rgba(10, 10, 15, 0.98);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 0;
+    }
+    .navbar-brand {
+      font-weight: 800;
+      font-size: 1.8rem;
+      background: linear-gradient(135deg, #FFFFFF, #B794F4, #D53F8C);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .nav-link {
+      color: var(--text-secondary);
+      font-weight: 500;
+      border-radius: 50px;
+      transition: 0.2s;
+      margin: 0 4px;
+    }
+    .nav-link:hover, .nav-link.active {
+      color: white;
+      background: rgba(159, 122, 234, 0.2);
+    }
+    
+    .btn-primary-glow {
+      background: linear-gradient(135deg, #9F7AEA, #805AD5);
+      border: none;
+      border-radius: 50px;
+      padding: 0.6rem 1.5rem;
+      font-weight: 600;
+      transition: all 0.2s;
+      color: white;
+    }
+    .btn-primary-glow:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(159, 122, 234, 0.4);
+    }
+    .btn-outline-glow {
+      border: 1px solid #9F7AEA;
+      background: transparent;
+      color: #9F7AEA;
+      border-radius: 50px;
+      padding: 0.5rem 1.2rem;
+      font-weight: 500;
+    }
+    .btn-outline-glow:hover {
+      background: #9F7AEA;
+      color: white;
+    }
+    
+    .hero {
+      background: linear-gradient(135deg, rgba(159, 122, 234, 0.15), rgba(213, 63, 140, 0.1)), url('https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=1200&h=400&fit=crop');
+      background-size: cover;
+      background-position: center;
+      border-radius: 32px;
+      padding: 4rem 3rem;
+      margin-bottom: 2.5rem;
+      border: 1px solid rgba(159, 122, 234, 0.3);
+    }
+    
+    .event-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      height: 100%;
+    }
+    .event-card:hover {
+      transform: translateY(-8px);
+      border-color: #9F7AEA;
+      box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.5);
+    }
+    .event-img {
+      height: 200px;
+      width: 100%;
+      object-fit: cover;
+    }
+    
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 1.5rem;
+      text-align: center;
+    }
+    .stat-card h3, .stat-card p {
+      color: var(--text-primary);
+    }
+    
+    .filter-section, .admin-section {
+      background: var(--surface);
+      border-radius: 20px;
+      padding: 1.2rem;
+      border: 1px solid var(--border);
+      margin-bottom: 2rem;
+    }
+    .form-control, .form-select {
+      background: #0F0F1A;
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      border-radius: 12px;
+    }
+    .form-control::placeholder {
+      color: var(--text-muted);
+    }
+    .form-control:focus, .form-select:focus {
+      border-color: #9F7AEA;
+      box-shadow: 0 0 0 3px rgba(159, 122, 234, 0.25);
+    }
+    
+    .profile-avatar {
+      width: 100px;
+      height: 100px;
+      background: linear-gradient(135deg, #9F7AEA, #D53F8C);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem;
+    }
+    .profile-avatar i {
+      font-size: 3rem;
+      color: white;
+    }
+    
+    .toast-custom {
+      background: #1C1C35;
+      border-left: 4px solid #9F7AEA;
+    }
+    
+    footer {
+      border-top: 1px solid var(--border);
+      background: #07070C;
+      margin-top: 3rem;
+      padding: 2rem 0;
+    }
+    
+    /* Additional text visibility */
+    .card, .event-card, .stat-card, .admin-section, .filter-section {
+      color: var(--text-primary);
+    }
+    .text-muted {
+      color: var(--text-muted) !important;
+    }
+    label, .form-label {
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+    .modal-content {
+      background: #1C1C35;
+      border: 1px solid var(--border);
+    }
+    .table-dark {
+      color: var(--text-primary);
+    }
+    .table-dark td, .table-dark th {
+      color: var(--text-primary);
+    }
+    
+    @media (max-width: 768px) {
+      .hero { padding: 2rem 1.5rem; }
+      .login-card { margin: 1rem; padding: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- LOGIN / SIGNUP PAGE (Shown First) -->
+<div class="login-container" id="loginContainer">
+  <div class="login-card">
+    <div class="text-center mb-4">
+      <i class="fas fa-link fa-3x" style="background: linear-gradient(135deg, #9F7AEA, #D53F8C); -webkit-background-clip: text; background-clip: text; color: transparent;"></i>
+      <h2 class="fw-bold mt-2" style="color: var(--text-primary);">CampusConnect</h2>
+      <p class="text-muted">Connect | Engage | Grow</p>
+    </div>
+    
+    <!-- Role Selector (User / Admin) -->
+    <div class="role-selector">
+      <div class="role-btn active" data-role="user">🎓 User</div>
+      <div class="role-btn" data-role="admin">👑 Admin</div>
+    </div>
+    
+    <!-- Login Form -->
+    <div id="loginForm">
+      <input type="email" id="loginEmail" class="login-input" placeholder="Email Address">
+      <input type="password" id="loginPassword" class="login-input" placeholder="Password">
+      <button id="loginBtnMain" class="btn-login"><i class="fas fa-sign-in-alt me-2"></i>Login</button>
+    </div>
+    
+    <!-- Signup Form (Hidden initially) -->
+    <div id="signupForm" style="display: none;">
+      <select id="signupRole" class="login-input">
+        <option value="user">🎓 User (Student/Faculty)</option>
+        <option value="admin">👑 Admin</option>
+      </select>
+      <input type="text" id="signupName" class="login-input" placeholder="Full Name">
+      <input type="email" id="signupEmail" class="login-input" placeholder="Email">
+      <input type="password" id="signupPassword" class="login-input" placeholder="Password">
+      <input type="text" id="signupRegNo" class="login-input" placeholder="Registration Number / Employee ID">
+      <input type="text" id="signupDept" class="login-input" placeholder="Department">
+      <input type="tel" id="signupPhone" class="login-input" placeholder="Phone Number">
+      <select id="signupYear" class="login-input">
+        <option>1st Year</option>
+        <option>2nd Year</option>
+        <option>3rd Year</option>
+        <option>4th Year</option>
+        <option>Faculty/Staff</option>
+      </select>
+      <button id="signupBtnMain" class="btn-login"><i class="fas fa-user-plus me-2"></i>Create Account</button>
+    </div>
+    
+    <div class="switch-auth" id="switchAuthBtn">
+      Don't have an account? <span>Sign Up</span>
+    </div>
+    <div class="text-center mt-3">
+      <small class="text-muted">Demo Admin: admin@campusconnect.com / admin123</small>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN APPLICATION (Hidden until login) -->
+<div class="main-app" id="mainApp">
+  
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="#" id="logoHome">
+      <i class="fas fa-link me-2"></i>CampusConnect
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-2">
+        <li class="nav-item"><a class="nav-link" href="#" data-page="home"><i class="fas fa-home me-1"></i>Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#" data-page="events"><i class="fas fa-calendar-alt me-1"></i>Events</a></li>
+        <li class="nav-item"><a class="nav-link" href="#" data-page="myevents"><i class="fas fa-ticket-alt me-1"></i>My Events</a></li>
+        <li class="nav-item"><a class="nav-link" href="#" data-page="profile"><i class="fas fa-user-circle me-1"></i>Profile</a></li>
+        <li class="nav-item"><a class="nav-link" href="#" data-page="admin" id="adminNavLink" style="display: none;"><i class="fas fa-shield-alt me-1"></i>Admin Panel</a></li>
+        <li class="nav-item ms-2">
+          <button class="btn btn-outline-glow" id="logoutMainBtn">
+            <i class="fas fa-sign-out-alt me-1"></i>Logout
+          </button>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Main Content -->
+<main class="container py-4">
+  
+  <!-- HOME PAGE -->
+  <div id="homePage">
+    <div class="hero">
+      <h1 class="display-4 fw-bold mb-3">Welcome, <span id="welcomeUserName" style="color: #B794F4;">User</span>!</h1>
+      <p class="lead mb-4" style="color: var(--text-secondary);">Discover amazing campus events, register, and track your participation.</p>
+      <button class="btn btn-primary-glow" data-page="events"><i class="fas fa-rocket me-2"></i>Explore Events</button>
+    </div>
+    
+    <div class="row g-4 mb-5">
+      <div class="col-md-3 col-6">
+        <div class="stat-card">
+          <i class="fas fa-calendar-alt fa-2x mb-2" style="color: #9F7AEA;"></i>
+          <h3 class="fw-bold" id="totalEventsCount">0</h3>
+          <p class="text-muted">Total Events</p>
+        </div>
+      </div>
+      <div class="col-md-3 col-6">
+        <div class="stat-card">
+          <i class="fas fa-users fa-2x mb-2" style="color: #D53F8C;"></i>
+          <h3 class="fw-bold" id="totalUsersCount">0</h3>
+          <p class="text-muted">Active Users</p>
+        </div>
+      </div>
+      <div class="col-md-3 col-6">
+        <div class="stat-card">
+          <i class="fas fa-ticket-alt fa-2x mb-2" style="color: #ED8936;"></i>
+          <h3 class="fw-bold" id="totalRegistrationsCount">0</h3>
+          <p class="text-muted">Registrations</p>
+        </div>
+      </div>
+      <div class="col-md-3 col-6">
+        <div class="stat-card">
+          <i class="fas fa-star fa-2x mb-2" style="color: #48BB78;"></i>
+          <h3 class="fw-bold" id="upcomingEventsCount">0</h3>
+          <p class="text-muted">Upcoming</p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h3 class="fw-bold"><i class="fas fa-fire me-2" style="color: #ED8936;"></i>Featured Events</h3>
+      <a href="#" data-page="events" class="text-decoration-none" style="color: #9F7AEA;">View All →</a>
+    </div>
+    <div class="row g-4" id="featuredEventsGrid"></div>
+  </div>
+  
+  <!-- EVENTS PAGE -->
+  <div id="eventsPage" style="display: none;">
+    <h2 class="fw-bold mb-3"><i class="fas fa-calendar-alt me-2"></i>All Events</h2>
+    <div class="filter-section">
+      <div class="row g-3">
+        <div class="col-md-4"><input type="text" id="searchInput" class="form-control" placeholder="🔍 Search events..."></div>
+        <div class="col-md-3"><select id="categorySelect" class="form-select"><option value="all">All Categories</option><option value="Technical">💻 Technical</option><option value="Cultural">🎭 Cultural</option><option value="Workshop">🛠️ Workshop</option><option value="Sports">⚽ Sports</option></select></div>
+        <div class="col-md-3"><select id="typeSelect" class="form-select"><option value="all">All Events</option><option value="upcoming">🚀 Upcoming</option><option value="past">📅 Past</option></select></div>
+        <div class="col-md-2"><button id="resetFiltersBtn" class="btn btn-outline-glow w-100">Reset</button></div>
+      </div>
+    </div>
+    <div class="row g-4" id="allEventsGrid"></div>
+  </div>
+  
+  <!-- MY EVENTS PAGE -->
+  <div id="myEventsPage" style="display: none;">
+    <h2 class="fw-bold mb-3"><i class="fas fa-ticket-alt me-2"></i>My Registered Events</h2>
+    <div id="myEventsGrid" class="row g-4"></div>
+  </div>
+  
+  <!-- ADMIN PANEL -->
+  <div id="adminPage" style="display: none;">
+    <h2 class="fw-bold mb-3"><i class="fas fa-shield-alt me-2"></i>Admin Panel</h2>
+    <div class="admin-section">
+      <h4 class="mb-3"><i class="fas fa-plus-circle me-2" style="color: #48BB78;"></i>Add New Event</h4>
+      <div class="row g-3">
+        <div class="col-md-6"><input type="text" id="newEventName" class="form-control" placeholder="Event Name"></div>
+        <div class="col-md-6"><select id="newEventCategory" class="form-select"><option value="Technical">Technical</option><option value="Cultural">Cultural</option><option value="Workshop">Workshop</option><option value="Sports">Sports</option></select></div>
+        <div class="col-md-6"><input type="datetime-local" id="newEventDate" class="form-control"></div>
+        <div class="col-md-6"><input type="text" id="newEventVenue" class="form-control" placeholder="Venue"></div>
+        <div class="col-md-12"><input type="text" id="newEventOrganizer" class="form-control" placeholder="Organizer"></div>
+        <div class="col-md-12"><textarea id="newEventDesc" class="form-control" rows="2" placeholder="Description"></textarea></div>
+        <div class="col-md-9"><input type="text" id="newEventImage" class="form-control" placeholder="Image URL"></div>
+        <div class="col-md-3"><button id="addEventBtn" class="btn btn-primary-glow w-100">Add Event</button></div>
+      </div>
+    </div>
+    <div class="admin-section">
+      <h4 class="mb-3"><i class="fas fa-edit me-2"></i>Manage Events</h4>
+      <div class="table-responsive"><table class="table table-dark table-hover"><thead><tr><th>ID</th><th>Name</th><th>Category</th><th>Date</th><th>Actions</th></table></thead><tbody id="adminEventsTable"></tbody></table></div>
+    </div>
+    <div class="admin-section">
+      <h4 class="mb-3"><i class="fas fa-download me-2"></i>Export Data</h4>
+      <button id="exportCSVBtn" class="btn btn-primary-glow"><i class="fas fa-file-csv me-2"></i>Download Registrations CSV</button>
+    </div>
+  </div>
+  
+  <!-- PROFILE PAGE -->
+  <div id="profilePage" style="display: none;">
+    <div class="row">
+      <div class="col-lg-4 mb-4">
+        <div class="card" style="background: var(--card); border: 1px solid var(--border); border-radius: 24px; padding: 2rem;">
+          <div class="profile-avatar"><i class="fas fa-user-graduate"></i></div>
+          <h3 class="text-center fw-bold" id="profileName">User</h3>
+          <p class="text-center text-muted" id="profileRole"></p>
+          <hr style="background: var(--border);">
+          <p><i class="fas fa-id-card me-2" style="color:#9F7AEA;"></i> <strong>Reg No:</strong> <span id="profileRegNo">—</span></p>
+          <p><i class="fas fa-graduation-cap me-2" style="color:#9F7AEA;"></i> <strong>Dept:</strong> <span id="profileDept">—</span></p>
+          <p><i class="fas fa-envelope me-2" style="color:#9F7AEA;"></i> <strong>Email:</strong> <span id="profileEmail">—</span></p>
+          <p><i class="fas fa-phone me-2" style="color:#9F7AEA;"></i> <strong>Phone:</strong> <span id="profilePhone">—</span></p>
+          <button class="btn btn-primary-glow mt-3" id="editProfileBtn"><i class="fas fa-edit me-2"></i>Edit Profile</button>
+        </div>
+      </div>
+      <div class="col-lg-8">
+        <div class="card" style="background: var(--card); border: 1px solid var(--border); border-radius: 24px; padding: 2rem;">
+          <h4 class="fw-bold mb-3"><i class="fas fa-chart-line me-2"></i>My Activity</h4>
+          <div class="row text-center g-3 mb-4">
+            <div class="col-6"><div style="background: rgba(159,122,234,0.15); border-radius:20px; padding:1rem;"><h2 class="fw-bold" id="userRegCount">0</h2><p class="text-muted">Registered</p></div></div>
+            <div class="col-6"><div style="background: rgba(72,187,120,0.15); border-radius:20px; padding:1rem;"><h2 class="fw-bold" id="userUpcomingCount">0</h2><p class="text-muted">Upcoming</p></div></div>
+          </div>
+          <h5>📌 Recent Activity</h5>
+          <div id="recentActivityList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer><div class="container text-center text-muted"><p>&copy; 2024 CampusConnect - Connect | Engage | Grow</p></div></footer>
+</div>
+
+<!-- Modals -->
+<div class="modal fade" id="registerModal" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content" style="background:#1C1C35; border-radius:32px;"><div class="modal-header border-0"><h5 class="fw-bold" style="color:var(--text-primary);">Event Registration</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div><div class="modal-body"><form id="registrationForm"><input type="hidden" id="registerEventId"><input type="text" id="regName" class="form-control mb-2" placeholder="Full Name" readonly><input type="text" id="regRegNo" class="form-control mb-2" placeholder="Reg No" required><input type="text" id="regDept" class="form-control mb-2" placeholder="Department" required><select id="regYear" class="form-select mb-2"><option>1st Year</option><option>2nd Year</option><option>3rd Year</option><option>4th Year</option></select><input type="tel" id="regPhone" class="form-control mb-2" placeholder="Phone" required><button type="submit" class="btn btn-primary-glow w-100">Register</button></form></div></div></div></div>
+
+<div class="modal fade" id="editProfileModal" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content" style="background:#1C1C35; border-radius:32px;"><div class="modal-header border-0"><h5 class="fw-bold" style="color:var(--text-primary);">Edit Profile</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div><div class="modal-body"><input type="text" id="editRegNo" class="form-control mb-2" placeholder="Reg No"><input type="text" id="editDept" class="form-control mb-2" placeholder="Department"><input type="tel" id="editPhone" class="form-control mb-2" placeholder="Phone"><input type="text" id="editYear" class="form-control mb-2" placeholder="Year"><button id="saveProfileBtn" class="btn btn-primary-glow w-100">Save</button></div></div></div></div>
+
+<div class="toast toast-custom position-fixed bottom-0 end-0 m-3" id="toast" style="z-index: 1000;"><div class="d-flex"><div class="toast-body text-white" id="toastMessage"></div><button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // ==================== DATA ====================
+  let events = [
+    { id: 1, name: "AI & ML Summit", date: "2025-06-20T10:00", category: "Technical", venue: "Main Auditorium", description: "Explore cutting-edge AI technologies with industry experts.", organizer: "AI Club", image: "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=500&h=200&fit=crop", status: "upcoming" },
+    { id: 2, name: "Cultural Fest", date: "2025-07-15T18:00", category: "Cultural", venue: "Open Air Theatre", description: "Dance, music, and cultural exhibitions from across the country.", organizer: "Cultural Committee", image: "https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?w=500&h=200&fit=crop", status: "upcoming" },
+    { id: 3, name: "Web Dev Workshop", date: "2025-08-10T09:30", category: "Workshop", venue: "CS Lab 4", description: "Learn MERN stack development with hands-on projects.", organizer: "DSC", image: "https://images.unsplash.com/photo-1516116216624-53e697fedbea?w=500&h=200&fit=crop", status: "upcoming" },
+    { id: 4, name: "Sports Championship", date: "2025-09-05T09:00", category: "Sports", venue: "University Ground", description: "Annual sports competition with exciting prizes.", organizer: "Sports Board", image: "https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=500&h=200&fit=crop", status: "upcoming" },
+    { id: 5, name: "Hackathon 2024", date: "2024-12-05T08:00", category: "Technical", venue: "Innovation Hub", description: "24-hour coding competition with ₹1L prize pool.", organizer: "IEEE", image: "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=500&h=200&fit=crop", status: "past" },
+    { id: 6, name: "Startup Pitch", date: "2025-10-12T10:00", category: "Workshop", venue: "Seminar Hall", description: "Present your startup idea, win funding and mentorship.", organizer: "E-Cell", image: "https://images.unsplash.com/photo-1556761175-4b46a572b786?w=500&h=200&fit=crop", status: "upcoming" }
+  ];
+  let registrations = [];
+  let users = [];
+  let currentUser = null;
+  
+  function updateEventStatuses() { const now = new Date(); events.forEach(e => { e.status = new Date(e.date) > now ? "upcoming" : "past"; }); }
+  updateEventStatuses();
+  function saveData() { localStorage.setItem("campusconnect_data", JSON.stringify({ events, registrations, users })); }
+  function loadData() {
+    const data = localStorage.getItem("campusconnect_data");
+    if (data) { const p = JSON.parse(data); events = p.events; registrations = p.registrations; users = p.users; updateEventStatuses(); }
+    if (users.length === 0) { users.push({ email: "admin@campusconnect.com", password: "admin123", name: "Admin User", role: "admin", regNo: "ADMIN001", dept: "Administration", phone: "+91 9999999999", year: "Admin" }); saveData(); }
+  }
+  loadData();
+  
+  function showMessage(msg) { document.getElementById('toastMessage').textContent = msg; new bootstrap.Toast(document.getElementById('toast'), { delay: 2500 }).show(); }
+  
+  function updateStats() {
+    document.getElementById('totalEventsCount').textContent = events.length;
+    document.getElementById('totalUsersCount').textContent = users.filter(u => u.role !== 'admin').length;
+    document.getElementById('totalRegistrationsCount').textContent = registrations.length;
+    document.getElementById('upcomingEventsCount').textContent = events.filter(e => e.status === 'upcoming').length;
+  }
+  
+  function renderEventCards(containerId, eventList, showBtn = true) {
+    const container = document.getElementById(containerId);
+    if (eventList.length === 0) { container.innerHTML = `<div class="col-12 text-center py-5"><p class="text-muted">No events found</p></div>`; return; }
+    container.innerHTML = eventList.map(e => `<div class="col-md-6 col-lg-4"><div class="event-card"><img src="${e.image}" class="event-img" onerror="this.src='https://picsum.photos/500/200'"><div class="p-3"><div class="d-flex justify-content-between mb-2"><span class="badge" style="background:#9F7AEA;">${e.category}</span><span class="badge ${e.status === 'upcoming' ? 'bg-success' : 'bg-secondary'}">${e.status}</span></div><h5 class="fw-bold" style="color:var(--text-primary);">${e.name}</h5><p class="small text-muted"><i class="far fa-calendar-alt"></i> ${new Date(e.date).toLocaleString()}</p><p class="small" style="color:var(--text-secondary);">${e.description.substring(0,70)}...</p>${showBtn && e.status === 'upcoming' ? `<button class="btn btn-primary-glow w-100 mt-2 register-event" data-id="${e.id}"><i class="fas fa-ticket-alt me-2"></i>Register</button>` : ''}</div></div></div>`).join('');
+    if (showBtn) document.querySelectorAll('.register-event').forEach(btn => btn.addEventListener('click', () => openRegisterModal(parseInt(btn.dataset.id))));
+  }
+  
+  function renderFeatured() { renderEventCards('featuredEventsGrid', events.filter(e => e.status === 'upcoming').slice(0, 3), true); }
+  function renderAllEvents() { let f = [...events]; const s = document.getElementById('searchInput')?.value.toLowerCase() || ''; const c = document.getElementById('categorySelect')?.value || 'all'; const t = document.getElementById('typeSelect')?.value || 'all'; if (s) f = f.filter(e => e.name.toLowerCase().includes(s)); if (c !== 'all') f = f.filter(e => e.category === c); if (t !== 'all') f = f.filter(e => e.status === t); renderEventCards('allEventsGrid', f, true); }
+  function renderMyEvents() { if (!currentUser) return; const myIds = registrations.filter(r => r.userEmail === currentUser.email).map(r => r.eventId); renderEventCards('myEventsGrid', events.filter(e => myIds.includes(e.id)), false); }
+  function renderAdminTable() { const tbody = document.getElementById('adminEventsTable'); tbody.innerHTML = events.map(ev => `<tr><td>${ev.id}</td><td>${ev.name}</td><td>${ev.category}</td><td>${new Date(ev.date).toLocaleDateString()}</td><td><button class="btn btn-sm btn-warning me-1 edit-event" data-id="${ev.id}">✏️</button><button class="btn btn-sm btn-danger delete-event" data-id="${ev.id}">🗑️</button></td>`).join('');
+    document.querySelectorAll('.delete-event').forEach(btn => btn.addEventListener('click', () => { if (confirm('Delete this event?')) { events = events.filter(e => e.id !== parseInt(btn.dataset.id)); saveData(); renderAdminTable(); renderAllPages(); showMessage('Event deleted'); } }));
+    document.querySelectorAll('.edit-event').forEach(btn => btn.addEventListener('click', () => { const id = parseInt(btn.dataset.id); const ev = events.find(e => e.id === id); const newName = prompt('Edit event name:', ev.name); if (newName && newName.trim()) ev.name = newName; saveData(); renderAdminTable(); renderAllPages(); showMessage('Event updated'); }));
+  }
+  
+  document.getElementById('addEventBtn')?.addEventListener('click', () => { const name = document.getElementById('newEventName').value; if (!name) { showMessage('Please enter event name'); return; } events.push({ id: Date.now(), name, date: document.getElementById('newEventDate').value || new Date().toISOString(), category: document.getElementById('newEventCategory').value, venue: document.getElementById('newEventVenue').value || 'Campus', description: document.getElementById('newEventDesc').value || 'New event', organizer: document.getElementById('newEventOrganizer').value || 'Admin', image: document.getElementById('newEventImage').value || 'https://picsum.photos/500/200', status: 'upcoming' }); updateEventStatuses(); saveData(); renderAdminTable(); renderAllPages(); showMessage('Event added successfully!'); document.querySelectorAll('#adminPage input, #adminPage textarea').forEach(i => i.value = ''); });
+  document.getElementById('exportCSVBtn')?.addEventListener('click', () => { let csv = "Event Name,User Name,Email,Registration No,Department,Phone,Registered Date\n"; registrations.forEach(r => { csv += `"${r.eventName}","${r.userName}","${r.userEmail}","${r.regNo}","${r.dept}","${r.phone}","${new Date(r.registeredAt).toLocaleString()}"\n`; }); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'campusconnect_registrations.csv'; a.click(); showMessage('CSV file downloaded!'); });
+  
+  function renderProfile() { if (!currentUser) return; document.getElementById('profileName').textContent = currentUser.name; document.getElementById('profileRole').innerHTML = `<span class="badge" style="background:#9F7AEA;">${currentUser.role === 'admin' ? 'Admin' : 'User'}</span>`; document.getElementById('profileRegNo').textContent = currentUser.regNo || 'Not set'; document.getElementById('profileDept').textContent = currentUser.dept || 'Not set'; document.getElementById('profileEmail').textContent = currentUser.email; document.getElementById('profilePhone').textContent = currentUser.phone || 'Not set'; const myRegs = registrations.filter(r => r.userEmail === currentUser.email); document.getElementById('userRegCount').textContent = myRegs.length; document.getElementById('userUpcomingCount').textContent = myRegs.filter(r => events.find(e => e.id === r.eventId)?.status === 'upcoming').length; const recent = myRegs.slice(-3).reverse().map(r => `<div class="d-flex justify-content-between align-items-center p-2 mb-2" style="background:#0F0F1A; border-radius:12px;"><div><i class="fas fa-ticket-alt me-2" style="color:#9F7AEA;"></i> ${r.eventName}</div><small class="text-muted">${new Date(r.registeredAt).toLocaleDateString()}</small></div>`).join(''); document.getElementById('recentActivityList').innerHTML = recent || '<p class="text-muted">No registrations yet</p>'; }
+  
+  function openRegisterModal(eventId) { if (!currentUser) { showMessage('Please login first'); return; } const event = events.find(e => e.id === eventId); if (!event) return; if (registrations.some(r => r.userEmail === currentUser.email && r.eventId === eventId)) { showMessage('You are already registered for this event!'); return; } document.getElementById('registerEventId').value = eventId; document.getElementById('regName').value = currentUser.name; document.getElementById('regRegNo').value = currentUser.regNo || ''; document.getElementById('regDept').value = currentUser.dept || ''; document.getElementById('regYear').value = currentUser.year || '1st Year'; document.getElementById('regPhone').value = currentUser.phone || ''; new bootstrap.Modal(document.getElementById('registerModal')).show(); }
+  
+  document.getElementById('registrationForm')?.addEventListener('submit', (e) => { e.preventDefault(); const eventId = parseInt(document.getElementById('registerEventId').value); const event = events.find(e => e.id === eventId); if (event && currentUser) { registrations.push({ eventId, eventName: event.name, userEmail: currentUser.email, userName: currentUser.name, regNo: document.getElementById('regRegNo').value, dept: document.getElementById('regDept').value, year: document.getElementById('regYear').value, phone: document.getElementById('regPhone').value, registeredAt: new Date().toISOString() }); saveData(); showMessage(`✅ Successfully registered for ${event.name}!`); bootstrap.Modal.getInstance(document.getElementById('registerModal')).hide(); renderAllPages(); } });
+  
+  function showPage(page) { document.querySelectorAll('#homePage, #eventsPage, #myEventsPage, #profilePage, #adminPage').forEach(p => p.style.display = 'none'); document.getElementById(page === 'home' ? 'homePage' : page === 'events' ? 'eventsPage' : page === 'myevents' ? 'myEventsPage' : page === 'profile' ? 'profilePage' : 'adminPage').style.display = 'block'; if (page === 'home') { renderFeatured(); updateStats(); document.getElementById('welcomeUserName').textContent = currentUser?.name || 'User'; } if (page === 'events') renderAllEvents(); if (page === 'myevents') renderMyEvents(); if (page === 'profile') renderProfile(); if (page === 'admin' && currentUser?.role === 'admin') renderAdminTable(); }
+  
+  document.querySelectorAll('[data-page]').forEach(link => link.addEventListener('click', (e) => { e.preventDefault(); const page = link.getAttribute('data-page'); if (page === 'admin' && currentUser?.role !== 'admin') { showMessage('Admin access only!'); return; } showPage(page); }));
+  document.getElementById('logoHome')?.addEventListener('click', () => showPage('home'));
+  document.getElementById('resetFiltersBtn')?.addEventListener('click', () => { document.getElementById('searchInput').value = ''; document.getElementById('categorySelect').value = 'all'; document.getElementById('typeSelect').value = 'all'; renderAllEvents(); });
+  document.getElementById('searchInput')?.addEventListener('input', renderAllEvents);
+  document.getElementById('categorySelect')?.addEventListener('change', renderAllEvents);
+  document.getElementById('typeSelect')?.addEventListener('change', renderAllEvents);
+  document.getElementById('logoutMainBtn')?.addEventListener('click', () => { currentUser = null; localStorage.removeItem("campusconnect_user"); document.getElementById('loginContainer').style.display = 'flex'; document.getElementById('mainApp').style.display = 'none'; showMessage('Logged out successfully'); });
+  document.getElementById('editProfileBtn')?.addEventListener('click', () => { document.getElementById('editRegNo').value = currentUser.regNo || ''; document.getElementById('editDept').value = currentUser.dept || ''; document.getElementById('editPhone').value = currentUser.phone || ''; document.getElementById('editYear').value = currentUser.year || ''; new bootstrap.Modal(document.getElementById('editProfileModal')).show(); });
+  document.getElementById('saveProfileBtn')?.addEventListener('click', () => { currentUser.regNo = document.getElementById('editRegNo').value; currentUser.dept = document.getElementById('editDept').value; currentUser.phone = document.getElementById('editPhone').value; currentUser.year = document.getElementById('editYear').value; const idx = users.findIndex(u => u.email === currentUser.email); if (idx !== -1) users[idx] = currentUser; saveData(); localStorage.setItem("campusconnect_user", JSON.stringify(currentUser)); renderProfile(); bootstrap.Modal.getInstance(document.getElementById('editProfileModal')).hide(); showMessage('Profile updated successfully!'); });
+  
+  function renderAllPages() { updateStats(); if (document.getElementById('homePage').style.display !== 'none') renderFeatured(); if (document.getElementById('eventsPage').style.display !== 'none') renderAllEvents(); if (document.getElementById('myEventsPage').style.display !== 'none') renderMyEvents(); if (document.getElementById('profilePage').style.display !== 'none') renderProfile(); if (document.getElementById('adminPage').style.display !== 'none' && currentUser?.role === 'admin') renderAdminTable(); }
+  
+  // Login/Signup UI Logic
+  let isLoginMode = true;
+  document.getElementById('switchAuthBtn')?.addEventListener('click', () => { isLoginMode = !isLoginMode; document.getElementById('loginForm').style.display = isLoginMode ? 'block' : 'none'; document.getElementById('signupForm').style.display = isLoginMode ? 'none' : 'block'; document.getElementById('switchAuthBtn').innerHTML = isLoginMode ? "Don't have an account? <span>Sign Up</span>" : "Already have an account? <span>Login</span>"; });
+  document.querySelectorAll('.role-btn').forEach(btn => { btn.addEventListener('click', () => { document.querySelectorAll('.role-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); const role = btn.getAttribute('data-role'); if (role === 'admin') { document.getElementById('signupRole').value = 'admin'; } else { document.getElementById('signupRole').value = 'user'; } }); });
+  document.getElementById('loginBtnMain')?.addEventListener('click', () => { const email = document.getElementById('loginEmail').value; const pwd = document.getElementById('loginPassword').value; const user = users.find(u => u.email === email && u.password === pwd); if (user) { currentUser = user; localStorage.setItem("campusconnect_user", JSON.stringify(currentUser)); document.getElementById('loginContainer').style.display = 'none'; document.getElementById('mainApp').style.display = 'block'; if (currentUser.role === 'admin') document.getElementById('adminNavLink').style.display = 'block'; showPage('home'); showMessage(`Welcome ${user.name}!`); } else showMessage('Invalid credentials! Please try again.'); });
+  document.getElementById('signupBtnMain')?.addEventListener('click', () => { const newUser = { role: document.getElementById('signupRole').value, name: document.getElementById('signupName').value, email: document.getElementById('signupEmail').value, password: document.getElementById('signupPassword').value, regNo: document.getElementById('signupRegNo').value, dept: document.getElementById('signupDept').value, phone: document.getElementById('signupPhone').value, year: document.getElementById('signupYear').value }; if (!newUser.name || !newUser.email || !newUser.password) { showMessage('Please fill all required fields!'); return; } if (users.find(u => u.email === newUser.email)) { showMessage('Email already exists! Please login.'); return; } users.push(newUser); saveData(); currentUser = newUser; localStorage.setItem("campusconnect_user", JSON.stringify(currentUser)); document.getElementById('loginContainer').style.display = 'none'; document.getElementById('mainApp').style.display = 'block'; if (currentUser.role === 'admin') document.getElementById('adminNavLink').style.display = 'block'; showPage('home'); showMessage(`Welcome ${newUser.name}! Your account has been created.`); });
+  
+  const savedUser = localStorage.getItem("campusconnect_user"); if (savedUser) { currentUser = JSON.parse(savedUser); document.getElementById('loginContainer').style.display = 'none'; document.getElementById('mainApp').style.display = 'block'; if (currentUser.role === 'admin') document.getElementById('adminNavLink').style.display = 'block'; showPage('home'); }
+</script>
+</body>
+</html>
